@@ -52,14 +52,22 @@ function App() {
     setHealthStatus('loading')
 
     try {
-      const response = await fetch('/health')
+      const response = await fetch("http://localhost/agent", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          prompt: trimmedMessage
+        }),
+      });
 
       if (!response.ok) {
         throw new Error(`Health check failed with status ${response.status}`)
       }
 
       const data = await response.json()
-      const backendMessage = `Backend response: status=${data.status}, service=${data.service}`
+      const backendMessage = `Backend response: status=${data.status}, response=${data.response}`
 
       setHealthStatus('online')
       setMessages((currentMessages) => [

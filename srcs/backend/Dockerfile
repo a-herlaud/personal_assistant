@@ -6,6 +6,7 @@ RUN apt update
 COPY dependencies/requirements.txt dependencies/requirements.txt
 RUN pip install --no-cache-dir -r dependencies/requirements.txt
 
-COPY ./server/ .
+COPY server.py .
+COPY agents ./agents
 
 CMD ["sh", "-c", "uvicorn server:app --host 0.0.0.0 --port 8001"]
