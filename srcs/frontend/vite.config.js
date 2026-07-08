@@ -9,11 +9,5 @@ export default defineConfig({
     port: 8080,
     strictPort: true,
     allowedHosts: ['localhost', 'frontend'],
-    proxy: {
-      '/health': {
-        target: process.env.VITE_API_TARGET || 'http://backend:8001',
-        changeOrigin: true,
-      },
-    },
   }
 })
