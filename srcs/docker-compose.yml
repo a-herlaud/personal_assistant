@@ -20,7 +20,7 @@ services:
     environment:
       OLLAMA_HOST: http://ollama:11434
     volumes:
-      - ./agents:/app/agents:Z
+      - ./backend/agents:/app/agents:Z
     networks:
       - personal_assistant
     restart: unless-stopped
